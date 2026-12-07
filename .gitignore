@@ -1,0 +1,7 @@
+credentials.json
+dify-plugin-windows-amd64.exe
+*.difypkg
+.build/
+_signing/*.private.pem
+__pycache__/
+*.py[cod]

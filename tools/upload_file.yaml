@@ -1,0 +1,46 @@
+identity:
+  name: upload_file
+  author: codex
+  icon: icon.svg
+  label:
+    en_US: Upload file to MinIO
+    zh_Hans: 上传文件到 MinIO
+  description:
+    en_US: Upload a Dify file to the configured MinIO bucket.
+    zh_Hans: 将 Dify 文件上传到已配置的 MinIO 存储桶。
+parameters:
+  - name: files
+    type: files
+    required: true
+    label:
+      en_US: Files
+      zh_Hans: 文件列表
+    human_description:
+      en_US: Files from a Dify array[file] variable.
+      zh_Hans: 来自 Dify array[file] 变量的文件列表。
+    form: llm
+  - name: object_prefix
+    type: string
+    required: false
+    label:
+      en_US: Object prefix
+      zh_Hans: 对象前缀
+    human_description:
+      en_US: Optional folder prefix prepended to each filename.
+      zh_Hans: 可选目录前缀，会拼接到每个文件名之前。
+    form: llm
+  - name: max_file_size_mb
+    type: number
+    required: false
+    default: 100
+    label:
+      en_US: Maximum file size (MiB)
+      zh_Hans: 文件大小上限（MiB）
+    human_description:
+      en_US: Upload size limit for this invocation. Defaults to 100 MiB.
+      zh_Hans: 本次上传大小上限，默认 100 MiB。
+    form: form
+extra:
+  python:
+    source: tools/upload_file.py
+    class: UploadFileTool

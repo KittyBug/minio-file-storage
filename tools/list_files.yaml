@@ -1,0 +1,53 @@
+identity:
+  name: list_files
+  author: codex
+  icon: icon.svg
+  label:
+    en_US: List MinIO files
+    zh_Hans: 列出 MinIO 文件
+  description:
+    en_US: List objects in the configured bucket and return accessible download URLs.
+    zh_Hans: 列出已配置存储桶中的对象并生成可访问下载链接。
+parameters:
+  - name: prefix
+    type: string
+    required: false
+    label:
+      en_US: Object prefix
+      zh_Hans: 对象前缀
+    human_description:
+      en_US: Optional prefix to filter the listed objects.
+      zh_Hans: 可选对象前缀，用于筛选列表。
+    form: llm
+  - name: recursive
+    type: select
+    required: false
+    default: "true"
+    label:
+      en_US: Include nested objects
+      zh_Hans: 包含子目录对象
+    options:
+      - value: "true"
+        label:
+          en_US: Yes
+          zh_Hans: 是
+      - value: "false"
+        label:
+          en_US: No
+          zh_Hans: 否
+    form: form
+  - name: limit
+    type: number
+    required: false
+    default: 1000
+    label:
+      en_US: Maximum objects
+      zh_Hans: 最大对象数
+    human_description:
+      en_US: Maximum number of objects to return (1-5000).
+      zh_Hans: 本次最多返回的对象数（1-5000）。
+    form: form
+extra:
+  python:
+    source: tools/list_files.py
+    class: ListFilesTool

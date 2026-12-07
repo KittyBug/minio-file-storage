@@ -1,0 +1,33 @@
+version: 0.0.1
+type: plugin
+author: codex
+name: minio-file-storage
+created_at: "2026-12-07T00:00:00.000000000Z"
+label:
+  en_US: MinIO File Storage
+  zh_Hans: MinIO 文件存储
+description:
+  en_US: Upload Dify files to MinIO and inspect stored object metadata.
+  zh_Hans: 将 Dify 文件上传到 MinIO，并查询已存储对象的信息。
+icon: icon.svg
+resource:
+  memory: 1048576
+  permission:
+    tool:
+      enabled: true
+    model:
+      enabled: false
+    node:
+      enabled: false
+plugins:
+  tools:
+    - provider/minio.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
