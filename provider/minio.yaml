@@ -56,19 +56,6 @@ credentials_for_provider:
         label:
           en_US: No
           zh_Hans: 否
-  public_endpoint:
-    type: text-input
-    required: false
-    default: http://10.200.16.24:9000
-    label:
-      en_US: Public access endpoint
-      zh_Hans: 外网访问域名
-    placeholder:
-      en_US: files.example.com:9000
-      zh_Hans: files.example.com:9000
-    help:
-      en_US: Public base URL used for direct bucket/object links. It can be set to the api value from credentials.json.
-      zh_Hans: 用于拼接桶和对象路径的公开访问地址，可填写 credentials.json 中的 api。
 tools:
   - tools/upload_file.yaml
   - tools/list_files.yaml

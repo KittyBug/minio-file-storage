@@ -20,15 +20,6 @@ class MinioProvider(ToolProvider):
         if not client.bucket_exists(bucket):
             raise ValueError(f"MinIO bucket does not exist: {bucket}")
 
-        public_endpoint = str(credentials.get("public_endpoint", "")).strip()
-        if public_endpoint:
-            if not public_endpoint.startswith(("http://", "https://")):
-                public_endpoint = "http://" + public_endpoint
-            parsed = urlparse(public_endpoint)
-            if parsed.scheme not in ("http", "https") or not parsed.netloc:
-                raise ValueError("Public access URL must be an http(s) origin")
-
-
 def _endpoint_config(value: str, credentials: dict) -> tuple[str, bool]:
     value = value.strip()
     if value.startswith(("http://", "https://")):

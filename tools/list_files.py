@@ -3,7 +3,7 @@ from typing import Any, Generator
 from dify_plugin import Tool
 from dify_plugin.entities.tool import ToolInvokeMessage
 
-from tools.minio_common import get_client, get_public_url
+from tools.minio_common import get_client, get_public_endpoint, get_public_url
 
 
 class ListFilesTool(Tool):
@@ -16,9 +16,7 @@ class ListFilesTool(Tool):
             prefix = str(tool_parameters.get("prefix") or "")
             recursive = str(tool_parameters.get("recursive", "true")).lower() != "false"
             client, bucket = get_client(self.runtime.credentials)
-            public_endpoint = str(
-                self.runtime.credentials.get("public_endpoint") or "http://10.200.16.24:9000"
-            )
+            public_endpoint = get_public_endpoint(self.runtime.credentials)
 
             objects = []
             truncated = False

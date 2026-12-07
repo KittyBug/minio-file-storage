@@ -25,7 +25,9 @@ def _endpoint_config(value: str, default_secure: bool) -> tuple[str, bool]:
 
 
 def get_client(credentials: dict[str, Any]) -> tuple[Minio, str]:
-    endpoint_value = str(credentials.get("endpoint") or credentials.get("url") or "")
+    endpoint_value = str(credentials.get("endpoint") or credentials.get("url") or "").strip()
+    if not endpoint_value:
+        raise ValueError("MinIO endpoint is required")
     endpoint, secure = _endpoint_config(
         endpoint_value, str(credentials.get("secure", "true")).lower() == "true"
     )
@@ -39,6 +41,16 @@ def get_client(credentials: dict[str, Any]) -> tuple[Minio, str]:
         secure=secure,
     )
     return client, bucket
+
+
+def get_public_endpoint(credentials: dict[str, Any]) -> str:
+    endpoint = str(credentials.get("endpoint") or credentials.get("url") or "").strip()
+    if not endpoint:
+        raise ValueError("MinIO endpoint is required")
+    if not endpoint.startswith(("http://", "https://")):
+        secure = str(credentials.get("secure", "true")).lower() == "true"
+        endpoint = ("https://" if secure else "http://") + endpoint
+    return endpoint.rstrip("/")
 
 
 def get_public_url(public_endpoint: str, bucket: str, object_name: str) -> str:

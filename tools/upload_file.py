@@ -3,7 +3,14 @@ from typing import Any, Generator
 from dify_plugin import Tool
 from dify_plugin.entities.tool import ToolInvokeMessage
 
-from tools.minio_common import get_client, get_public_url, load_file, normalize_object_name, stat_to_dict
+from tools.minio_common import (
+    get_client,
+    get_public_endpoint,
+    get_public_url,
+    load_file,
+    normalize_object_name,
+    stat_to_dict,
+)
 
 
 class UploadFileTool(Tool):
@@ -26,9 +33,7 @@ class UploadFileTool(Tool):
             prefix = str(tool_parameters.get("object_prefix") or "").strip()
             if prefix:
                 prefix = normalize_object_name(prefix)
-            public_endpoint = str(
-                self.runtime.credentials.get("public_endpoint") or "http://10.200.16.24:9000"
-            )
+            public_endpoint = get_public_endpoint(self.runtime.credentials)
 
             for file_value in files:
                 stream, filename, content_type = load_file(
